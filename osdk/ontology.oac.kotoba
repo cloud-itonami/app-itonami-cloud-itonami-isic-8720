@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8720
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.residentialbehavioralcare.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8720")
+  (:iri-base "https://itonami.cloud/ns/residential-behavioral-care#")
+
+  (class :residential-behavioral-care/ResidentIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-behavioral-care/DomainGovernedArtifact])
+    (:primary-key :residential-behavioral-care/entityId)
+    (:required [:residential-behavioral-care/entityId :residential-behavioral-care/residentId :residential-behavioral-care/admissionDate :residential-behavioral-care/presentingCondition :residential-behavioral-care/consentObtained :residential-behavioral-care/facilityLicenseId])
+    (:invariant "consentObtained must be true and facilityLicenseId must be non-empty before any downstream assessment can begin.")
+    (:meaning "Enforces that no resident admission proceeds without valid consent and a licensed facility assignment."))
+
+  (class :residential-behavioral-care/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-behavioral-care/DomainGovernedArtifact])
+    (:primary-key :residential-behavioral-care/entityId)
+    (:required [:residential-behavioral-care/entityId :residential-behavioral-care/assessmentId :residential-behavioral-care/jurisdictionCode :residential-behavioral-care/careLevel :residential-behavioral-care/assessmentDate :residential-behavioral-care/regulatoryBody])
+    (:invariant "careLevel must be an integer in range [1,5] and jurisdictionCode must match a known regulatory registry.")
+    (:meaning "Defines the regulatory boundary within which care-level classifications and treatment plans are valid."))
+
+  (class :residential-behavioral-care/MedicationAdherenceScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-behavioral-care/DomainGovernedArtifact])
+    (:primary-key :residential-behavioral-care/entityId)
+    (:required [:residential-behavioral-care/entityId :residential-behavioral-care/screeningId :residential-behavioral-care/screeningDate :residential-behavioral-care/adherenceScore :residential-behavioral-care/sideEffectReported :residential-behavioral-care/prescribedMedications])
+    (:invariant "adherenceScore must be in [0.0, 1.0]; if below 0.6, a TreatmentPlan review is required within 7 days.")
+    (:meaning "Establishes the minimum adherence score below which a treatment plan review is mandated."))
+
+  (class :residential-behavioral-care/TreatmentPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-behavioral-care/DomainGovernedArtifact])
+    (:primary-key :residential-behavioral-care/entityId)
+    (:required [:residential-behavioral-care/entityId :residential-behavioral-care/planId :residential-behavioral-care/finalizationDate :residential-behavioral-care/therapeuticGoals :residential-behavioral-care/reviewIntervalDays :residential-behavioral-care/isApproved])
+    (:invariant "escalationLevel must be in [1,4]; if level >= 3, responseDurationMinutes must not exceed 30.")
+    (:meaning "Governs the escalation path and response-time requirements during a crisis event."))
+
+  (class :residential-behavioral-care/CrisisResponseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-behavioral-care/DomainGovernedArtifact])
+    (:primary-key :residential-behavioral-care/entityId)
+    (:required [:residential-behavioral-care/entityId :residential-behavioral-care/crisisId :residential-behavioral-care/onsetTimestamp :residential-behavioral-care/responseDurationMinutes :residential-behavioral-care/escalationLevel :residential-behavioral-care/debriefCompleted])
+    (:invariant "The count of ResidentIntakeRecords linked to a CareFacilityProfile must not exceed its capacity property.")
+    (:meaning "Prevents admission of residents beyond the facility's licensed capacity."))
+
+  (class :residential-behavioral-care/CareFacilityProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-behavioral-care/DomainGovernedArtifact])
+    (:primary-key :residential-behavioral-care/entityId)
+    (:required [:residential-behavioral-care/entityId :residential-behavioral-care/facilityId :residential-behavioral-care/capacity :residential-behavioral-care/staffRatio :residential-behavioral-care/complianceStatus :residential-behavioral-care/lastInspectionDate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A profile record for a licensed residential behavioral-care facility, including capacity, staffing ratios, and compliance status."))
+
+  (relation :residential-behavioral-care/residentHasIntakeRecord
+    (:from :residential-behavioral-care/CareFacilityProfile)
+    (:to :residential-behavioral-care/ResidentIntakeRecord)
+    (:foreign-key :residential-behavioral-care/entityId))
+
+  (relation :residential-behavioral-care/intakeRecordHasAssessment
+    (:from :residential-behavioral-care/ResidentIntakeRecord)
+    (:to :residential-behavioral-care/JurisdictionAssessment)
+    (:foreign-key :residential-behavioral-care/entityId))
+
+  (relation :residential-behavioral-care/assessmentHasAdherenceScreening
+    (:from :residential-behavioral-care/JurisdictionAssessment)
+    (:to :residential-behavioral-care/MedicationAdherenceScreening)
+    (:foreign-key :residential-behavioral-care/entityId))
+
+  (relation :residential-behavioral-care/screeningInformsTreatmentPlan
+    (:from :residential-behavioral-care/MedicationAdherenceScreening)
+    (:to :residential-behavioral-care/TreatmentPlan)
+    (:foreign-key :residential-behavioral-care/entityId))
+
+  (relation :residential-behavioral-care/treatmentPlanMayTriggerCrisis
+    (:from :residential-behavioral-care/TreatmentPlan)
+    (:to :residential-behavioral-care/CrisisResponseRecord)
+    (:foreign-key :residential-behavioral-care/entityId))
+
+  (action :residential-behavioral-care/register-resident-admission
+    (:target :residential-behavioral-care/ResidentIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ResidentIntakeRecord when a resident is admitted to a facility, validating consent and license requirements."))
+
+  (action :residential-behavioral-care/conduct-jurisdiction-assessment
+    (:target :residential-behavioral-care/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records a jurisdiction assessment for a resident based on their intake record and facility location."))
+
+  (action :residential-behavioral-care/run-adherence-screening
+    (:target :residential-behavioral-care/MedicationAdherenceScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a medication adherence screening for a resident, computing the adherence score and flagging side effects."))
+
+  (action :residential-behavioral-care/finalize-treatment-plan
+    (:target :residential-behavioral-care/TreatmentPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves and finalizes a treatment plan, setting the review interval and marking the plan as approved."))
+
+  (action :residential-behavioral-care/log-crisis-response
+    (:target :residential-behavioral-care/CrisisResponseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a crisis event with response duration, escalation level, and debriefing status."))
+
+  (action :residential-behavioral-care/update-facility-compliance
+    (:target :residential-behavioral-care/CareFacilityProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the compliance status and last inspection date for a care facility profile."))
+
+)
