@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-872-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8720",
+  "ontologySha256": "ebd3aa1b3afcab578ed2127900178011132e4f5575b4c0cfff3522c2235ce07d",
+  "ontologyMetadataSha256": "7beb143b4ab50b1012876d4f745071163d53eafcbd23b58a4a033cd95480230c",
+  "sdkTreeSha256": "92fb0a86d9ea42c3fde9997f978e8117c5125c724207db1cffb7ac67aed7e60d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7ac097c0edad4fd7fbb6aa00494e04a5655339cf7e86a3c566781df46df3f438"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cc0f2892f9147fa5d88d7915e1efacecfcc4aab19090dff9c37518ffc347df99"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2288d389c0344cd6c3f6911daba1c1f01178ac1ae4dee7acbf71dc93196b8ee9"
+    },
+    {
+      "path": "sdk/ontology/actions/conductJurisdictionAssessment.ts",
+      "sha256": "aa058f66523433bd1945e37b4207014b1456f6dbdc41e52e0baeaf7944e336ee"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeTreatmentPlan.ts",
+      "sha256": "1a7b6773dc72a39c81f3760310d1270e052ca2b1eed70ba37c3a565532750478"
+    },
+    {
+      "path": "sdk/ontology/actions/logCrisisResponse.ts",
+      "sha256": "872ee2aa8d184da2dd8789610fbc8f8e42f0559998cbc1b8bfbae1d6ce98081e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerResidentAdmission.ts",
+      "sha256": "01a3db377ad10fc30887e512582aa209c8d4e319c064149a766dde94fe36edd9"
+    },
+    {
+      "path": "sdk/ontology/actions/runAdherenceScreening.ts",
+      "sha256": "307ce50259842d80813199ee80337e8ff809d42eb70bf16538b398288e9bf10a"
+    },
+    {
+      "path": "sdk/ontology/actions/updateFacilityCompliance.ts",
+      "sha256": "7667d59f6e441e9da270cfcc79b58b5fbd7b844d625cb17c4e2c7c1d766cfb52"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d3b6411e0dfa41dde1d5ffb282989d050e657af27d9c4cc6d0e39ea840da0257"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7fd937e2bb797a19d68c4bfb098370c6873660c3e6f6eba6de43633af17136d1"
+    },
+    {
+      "path": "sdk/ontology/objects/CareFacilityProfile.ts",
+      "sha256": "bac0cc5ad17b7cac3ef03e4ce618b68b5b4d06ce69cf1de2474d733a542b489c"
+    },
+    {
+      "path": "sdk/ontology/objects/CrisisResponseRecord.ts",
+      "sha256": "0513863a31f0fde59ea9a36538f8711b6e29b769349c0cbf80d281ff64594f1c"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "061022022c0063d9b66451dbc5498761b0909ac082dd04373c8a2f81ef1ea7b0"
+    },
+    {
+      "path": "sdk/ontology/objects/MedicationAdherenceScreening.ts",
+      "sha256": "387c84737a41f96aa616d1bb9834e30761441d6643a59afe6faca066d1474931"
+    },
+    {
+      "path": "sdk/ontology/objects/ResidentIntakeRecord.ts",
+      "sha256": "3afb5116217446a8b1a123f265b8fac517e49d1e5fdc9e6e61a3281b0ac7fca4"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentPlan.ts",
+      "sha256": "ff15ee621682a16858350e5a5f39cf0f41ea08147150c099eb62ef54dc1284ef"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
