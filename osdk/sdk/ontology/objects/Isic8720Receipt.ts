@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
-import type { TreatmentPlan } from './TreatmentPlan.js';
+import type { Isic8720SchemeEntry } from './Isic8720SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MedicationAdherenceScreening {
+export namespace Isic8720Receipt {
   export type PropertyKeys =
-    | 'adherenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'prescribedMedications'
-    | 'screeningDate'
-    | 'screeningId'
-    | 'sideEffectReported'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessment: $SingleLinkAccessor<JurisdictionAssessment>;
-    readonly treatmentPlans: TreatmentPlan.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8720SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdherenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adherenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace MedicationAdherenceScreening {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace MedicationAdherenceScreening {
     /**
      *   property status: active
      *
-     *   display name: 'PrescribedMedications'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly prescribedMedications: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'ReceiptId'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screeningId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SideEffectReported'
+     *   display name: 'RootCid'
      */
-    readonly sideEffectReported: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace MedicationAdherenceScreening {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MedicationAdherenceScreening, MedicationAdherenceScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8720Receipt, Isic8720Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MedicationAdherenceScreening.Props = keyof MedicationAdherenceScreening.Props,
-  > = $Osdk.Instance<MedicationAdherenceScreening, OPTIONS, K>;
+    K extends keyof Isic8720Receipt.Props = keyof Isic8720Receipt.Props,
+  > = $Osdk.Instance<Isic8720Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MedicationAdherenceScreening.Props = keyof MedicationAdherenceScreening.Props,
+    K extends keyof Isic8720Receipt.Props = keyof Isic8720Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MedicationAdherenceScreening extends $ObjectTypeDefinition {
+export interface Isic8720Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MedicationAdherenceScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8720Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MedicationAdherenceScreening.ObjectSet;
-    props: MedicationAdherenceScreening.Props;
-    linksType: MedicationAdherenceScreening.Links;
-    strictProps: MedicationAdherenceScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MedicationAdherenceScreening';
-    description: "A screening record evaluating a resident's medication adherence patterns, side-effect profiles, and dosage compliance over a defined period.";
-    displayName: 'Medication Adherence Screening';
+    objectSet: Isic8720Receipt.ObjectSet;
+    props: Isic8720Receipt.Props;
+    linksType: Isic8720Receipt.Links;
+    strictProps: Isic8720Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8720Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8720.';
+    displayName: 'ISIC-8720 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface MedicationAdherenceScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessment: $ObjectMetadata.Link<JurisdictionAssessment, false>;
-      treatmentPlans: $ObjectMetadata.Link<TreatmentPlan, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8720SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdherenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      adherenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface MedicationAdherenceScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface MedicationAdherenceScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrescribedMedications'
+       *   display name: 'OntologyVerificationState'
        */
-      prescribedMedications: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'ReceiptId'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningId'
+       *   display name: 'RepositoryAnchorId'
        */
-      screeningId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SideEffectReported'
+       *   display name: 'RootCid'
        */
-      sideEffectReported: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,24 +250,28 @@ export interface MedicationAdherenceScreening extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MedicationAdherenceScreening';
+    rid: 'ri.Isic8720Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MedicationAdherenceScreening = {
+export const Isic8720Receipt = {
   type: 'object',
-  apiName: 'MedicationAdherenceScreening',
+  apiName: 'Isic8720Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MedicationAdherenceScreening',
+    rid: 'ri.Isic8720Receipt',
   },
-} satisfies MedicationAdherenceScreening & {
-  internalDoNotUseMetadata: { rid: string };
-} as MedicationAdherenceScreening;
+} satisfies Isic8720Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8720Receipt;
